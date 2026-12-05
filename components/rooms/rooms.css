@@ -322,3 +322,35 @@
 @media (prefers-reduced-motion: reduce) {
   .screen, .rooms-top .tog, .rooms-top .tog button { transition: none; }
 }
+
+/* Experience shell */
+.rooms {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #e9e4dc;
+  color: var(--rooms-ink);
+}
+.rooms-canvas {
+  position: absolute;
+  inset: 0;
+}
+.rooms-overview {
+  position: absolute;
+  left: max(16px, 3vw);
+  bottom: max(16px, 3vw);
+  z-index: 5;
+  transition: opacity 0.45s, transform 0.45s;
+}
+.rooms-overview[data-hidden="true"] {
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+}
+@media (max-width: 600px) {
+  .rooms-overview { right: 16px; }
+  .rooms-overview .intro { max-width: none; padding: 16px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rooms-overview { transition: none; }
+}

@@ -9,16 +9,10 @@ import {
   teachingRoles,
 } from "@/lib/data/resume";
 import { siteUrl } from "@/lib/site";
-import { Nav } from "@/components/sections/nav";
-import { Hero } from "@/components/sections/hero";
-import { Stats } from "@/components/sections/stats";
-import { About } from "@/components/sections/about";
-import { Engineering } from "@/components/sections/engineering";
-import { Teaching } from "@/components/sections/teaching";
-import { Timeline } from "@/components/sections/timeline";
-import { Skills } from "@/components/sections/skills";
-import { Contact } from "@/components/sections/contact";
-import { Footer } from "@/components/sections/footer";
+import { BoardContent } from "@/components/rooms/board-content";
+import { Experience } from "@/components/rooms/experience";
+import { MonitorContent } from "@/components/rooms/monitor-content";
+import { OverviewCard } from "@/components/rooms/overview-card";
 
 const PORTRAIT_CANDIDATES = [
   "portrait.jpg",
@@ -116,18 +110,7 @@ export default function Home() {
           ),
         }}
       />
-      <Nav />
-      <main>
-        <Hero portraitSrc={portraitSrc} />
-        <Stats />
-        <About portraitSrc={portraitSrc} />
-        <Engineering />
-        <Teaching />
-        <Timeline />
-        <Skills />
-        <Contact />
-      </main>
-      <Footer />
+      <Experience board={<BoardContent />} monitor={<MonitorContent />} overview={<OverviewCard />} />
     </>
   );
 }
