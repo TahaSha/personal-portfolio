@@ -1,0 +1,207 @@
+/* Two Rooms surfaces, ported from the taster. Fonts come from app/layout.tsx. */
+.rooms {
+  --rooms-ink: #1d2433;
+  --rooms-teach: #c4492f;
+  --rooms-teach-blue: #2251a8;
+  --rooms-eng: #2f5bd3;
+  --rooms-glass: rgba(255, 255, 255, 0.84);
+  --rooms-shadow: 0 10px 40px rgba(10, 14, 30, 0.14);
+}
+
+/* Overview card */
+.intro {
+  max-width: 420px;
+  padding: 20px 22px;
+  border-radius: 20px;
+  background: var(--rooms-glass, rgba(255, 255, 255, 0.84));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--rooms-shadow);
+  color: var(--rooms-ink, #1d2433);
+}
+.intro h1 {
+  font: 600 clamp(32px, 5vw, 46px) / 1.05 var(--font-display), Georgia, serif;
+  margin: 0 0 8px;
+  text-wrap: balance;
+}
+.intro p {
+  margin: 0 0 8px;
+}
+.intro .line {
+  font-weight: 600;
+}
+.intro .eras {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+.intro .eras li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.intro .era-when {
+  color: #5b6272;
+  white-space: nowrap;
+}
+.intro .note {
+  font-size: 13px;
+  color: #5b6272;
+  margin: 10px 0 0;
+}
+
+/* Whiteboard */
+.board {
+  background: #fbfbf7;
+  color: #1f2a44;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  padding: 3.5% 5% 6%;
+  border-radius: 3px;
+}
+.board h2,
+.board h3 {
+  font-family: var(--font-hand), cursive;
+}
+.board h2 {
+  font-size: 2.5em;
+  line-height: 1;
+  margin: 0 0 0.3em;
+  color: var(--rooms-teach, #c4492f);
+}
+.board h3 {
+  font-size: 1.55em;
+  line-height: 1.05;
+  margin: 0;
+  color: var(--rooms-teach-blue, #2251a8);
+}
+.board article {
+  padding: 0.55em 0;
+  border-top: 2px dashed rgba(31, 42, 68, 0.16);
+}
+.board p {
+  margin: 0.2em 0;
+}
+.board .when {
+  opacity: 0.75;
+}
+.board ul {
+  margin: 0.15em 0 0;
+  padding-left: 1.1em;
+}
+.board-stats {
+  list-style: none;
+  padding: 0 !important;
+  font-family: var(--font-hand), cursive;
+  font-size: 1.3em;
+}
+.board-stats strong {
+  color: var(--rooms-teach, #c4492f);
+}
+.board-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.8em;
+  margin: 0.8em 0;
+}
+.board-photos figure {
+  margin: 0;
+  padding: 0.35em 0.35em 0.9em;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+.board-photos figure:nth-child(odd) {
+  rotate: -2deg;
+}
+.board-photos figure:nth-child(even) {
+  rotate: 1.5deg;
+}
+.board-photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.board-end,
+.term-end {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em 1.2em;
+  padding-top: 0.8em;
+}
+.board-end a {
+  color: var(--rooms-teach-blue, #2251a8);
+  font-weight: 600;
+}
+
+/* Monitor terminal */
+.code {
+  background: #0d1117;
+  color: #c9d1d9;
+  font: 1em/1.6 var(--font-term), ui-monospace, monospace;
+  border-radius: 6px;
+}
+.code .bar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  gap: 0.45em;
+  align-items: center;
+  padding: 0.55em 0.9em;
+  background: #161b22;
+  border-bottom: 1px solid #30363d;
+  color: #8b949e;
+  font-size: 0.85em;
+}
+.code .bar i {
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 50%;
+  display: block;
+}
+.code .bar span {
+  margin-left: 0.6em;
+}
+.code .body {
+  padding: 1em 1.2em 1.6em;
+}
+.code p {
+  margin: 0;
+}
+.code ul {
+  margin: 0.2em 0;
+  padding-left: 1.2em;
+  list-style: "- ";
+}
+.code .job {
+  margin: 0.3em 0 1em;
+  padding-left: 1.4em;
+}
+.code .job > p:first-child {
+  margin-left: -1.4em;
+}
+.code a {
+  color: #79c0ff;
+}
+.code .p { color: #ff7b72; }
+.code .k { color: #79c0ff; }
+.code .s { color: #a5d6ff; }
+.code .c { color: #8b949e; }
+.code .w { color: #fff; font-weight: 600; }
+.code .n { color: #d2a8ff; }
+.code .cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  background: #c9d1d9;
+  vertical-align: -0.2em;
+  animation: rooms-blink 1s steps(1) infinite;
+}
+@keyframes rooms-blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code .cursor { animation: none; }
+}
