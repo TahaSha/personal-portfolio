@@ -1,5 +1,6 @@
 /* Two Rooms surfaces, ported from the taster. Fonts come from app/layout.tsx. */
-.rooms {
+.rooms,
+.rooms-fallback {
   --rooms-ink: #1d2433;
   --rooms-teach: #c4492f;
   --rooms-teach-blue: #2251a8;
@@ -353,4 +354,82 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .rooms-overview { transition: none; }
+}
+
+/* Loader: SSR'd, so the name and CV links show before any JS or 3D */
+.rooms-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  background: #e9e4dc;
+  transition: opacity 0.6s;
+}
+.rooms-loader[data-done="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+.loader-name {
+  margin: 0;
+  font: 600 clamp(32px, 5vw, 46px) / 1.05 var(--font-display), Georgia, serif;
+}
+.loader-bar {
+  width: min(240px, 60vw);
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(29, 36, 51, 0.12);
+  overflow: hidden;
+}
+.loader-bar span {
+  display: block;
+  height: 100%;
+  background: #c4492f;
+  transition: width 0.3s;
+}
+.loader-cvs {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  font-size: 14px;
+}
+.loader-cvs a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+/* No-WebGL fallback: a plain scrolling page */
+.rooms-fallback {
+  min-height: 100vh;
+  background: #e9e4dc;
+  color: var(--rooms-ink, #1d2433);
+  padding: 72px max(16px, 4vw) 48px;
+  display: grid;
+  gap: 24px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+.fallback-top {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 6;
+}
+.fallback-stills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.still {
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+}
+.still-classroom { background: linear-gradient(160deg, #f6dcbc, #d8b58c); }
+.still-office { background: linear-gradient(160deg, #23305e, #0f1426); }
+.rooms-fallback .intro { max-width: none; }
+.fallback-surface { font-size: 15px; }
+@media (prefers-reduced-motion: reduce) {
+  .rooms-loader, .loader-bar span { transition: none; }
 }
