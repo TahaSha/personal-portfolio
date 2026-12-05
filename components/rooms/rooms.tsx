@@ -1,35 +1,61 @@
 "use client";
 
-import { useGLTF, useTexture } from "@react-three/drei";
+import { useGLTF, useVideoTexture } from "@react-three/drei";
 import type { ThreeEvent } from "@react-three/fiber";
+import { useReducedMotion } from "motion/react";
 import { useMemo } from "react";
 import {
   AdditiveBlending,
   DoubleSide,
-  LinearFilter,
   MeshBasicMaterial,
+  Plane,
+  Ray,
   ShaderMaterial,
   SRGBColorSpace,
+  Vector3,
   type Mesh,
   type MeshStandardMaterial,
-  type Texture,
+  type VideoTexture,
 } from "three";
+import { SHOTS } from "@/lib/rooms/camera";
 
 export type Quality = "high" | "low";
 
 const SCREENS = new Set(["MonitorSurface", "Monitor_Vertical_Screen", "Laptop_Screen"]);
 const GLASS = new Set(["Window_Glass", "OfficeWindow_Glass"]);
-// Rotation of each portal's HDRI about Blender's Z axis, as in the Blender shaders.
-const VIEWS = { Classroom_WindowView: 200, Office_WindowView: 90 } as const;
+// Each window plays a looping clip on a backdrop DEPTH metres behind the glass, so it parallaxes like
+// a real view. `out` points from the room to the outside; `right` is screen-right looking out.
+const VIEWS = {
+  Classroom_WindowView: { clip: "window-classroom", shot: "teacher", out: [-1, 0, 0], right: [0, 0, -1] },
+  Office_WindowView: { clip: "window-office", shot: "engineer", out: [0, 0, 1], right: [-1, 0, 0] },
+} as const;
+type View = (typeof VIEWS)[keyof typeof VIEWS];
+const DEPTH = 2; // deep enough to feel outside, shallow enough that every shot (overview included) stays inside the clip
+const FILL = 0.85; // from its room's shot the window shows 85% of the clip, leaving room for look-around
 
-// The window seen through a portal plane: samples an equirect photo by view direction, so it
-// parallaxes like a real view. Same lookup as Blender's Environment Texture.
-function portal(map: Texture, degrees: number) {
+function backdrop(mesh: Mesh, map: VideoTexture, view: View) {
+  const { videoWidth, videoHeight } = map.image as HTMLVideoElement;
+  const out = new Vector3(...view.out), right = new Vector3(...view.right);
+  const eye = new Vector3(...SHOTS[view.shot].pos);
+  mesh.updateWorldMatrix(true, false);
+  mesh.geometry.computeBoundingBox();
+  const box = mesh.geometry.boundingBox!.clone().applyMatrix4(mesh.matrixWorld);
+  const centre = box.getCenter(new Vector3());
+  const plane = new Plane().setFromNormalAndCoplanarPoint(out, centre.clone().addScaledVector(out, DEPTH));
+  const hit = (k: Vector3) => new Ray(eye, k.clone().sub(eye).normalize()).intersectPlane(plane, new Vector3())!;
+  // Centre the clip on the shot's line of sight through the window, sized so the window fills FILL of it.
+  const origin = hit(centre);
+  let w = 0, h = 0;
+  for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) {
+    const p = hit(new Vector3(x, y, z)).sub(origin);
+    w = Math.max(w, Math.abs(p.dot(right)));
+    h = Math.max(h, Math.abs(p.y));
+  }
+  h = Math.max(h, (w * videoHeight) / videoWidth) / FILL;
+  w = (h * videoWidth) / videoHeight;
   map.colorSpace = SRGBColorSpace;
-  map.generateMipmaps = false; // mip selection breaks at the equirect seam
-  map.minFilter = LinearFilter;
   return new ShaderMaterial({
-    uniforms: { map: { value: map }, angle: { value: (degrees * Math.PI) / 180 } },
+    uniforms: { map: { value: map }, origin: { value: origin }, outward: { value: out }, right: { value: right }, size: { value: [w, h] } },
     vertexShader: /* glsl */ `
       varying vec3 vWorld;
       void main() {
@@ -39,16 +65,13 @@ function portal(map: Texture, degrees: number) {
       }`,
     fragmentShader: /* glsl */ `
       uniform sampler2D map;
-      uniform float angle;
+      uniform vec3 origin, outward, right;
+      uniform vec2 size;
       varying vec3 vWorld;
-      const float PI = 3.141592653589793;
       void main() {
-        vec3 t = normalize(vWorld - cameraPosition);
-        vec3 b = vec3(t.x, -t.z, t.y); // three (Y up) -> Blender (Z up)
-        float c = cos(angle), s = sin(angle);
-        b = vec3(c * b.x - s * b.y, s * b.x + c * b.y, b.z);
-        vec2 uv = vec2(-atan(b.y, b.x) / (2.0 * PI) + 0.5, atan(b.z, length(b.xy)) / PI + 0.5);
-        gl_FragColor = texture2D(map, uv);
+        vec3 d = normalize(vWorld - cameraPosition);
+        vec3 p = cameraPosition + d * dot(origin - cameraPosition, outward) / dot(d, outward) - origin;
+        gl_FragColor = texture2D(map, clamp(vec2(dot(p, right), p.y) / size * 0.5 + 0.5, 0.0, 1.0));
         #include <colorspace_fragment>
       }`,
   });
@@ -57,7 +80,11 @@ function portal(map: Texture, degrees: number) {
 export function Rooms({ quality, onRoomClick }: { quality: Quality; onRoomClick?: (room: "teacher" | "engineer") => void }) {
   const dir = quality === "low" ? "/models/mobile" : "/models";
   const { scene } = useGLTF(`${dir}/rooms.glb`, false, true);
-  const [classView, officeView] = useTexture([`${dir}/view-classroom.jpg`, `${dir}/view-office.jpg`]);
+  const reduce = useReducedMotion() ?? false; // reduced motion: a still frame of each clip
+  // loadeddata, not loadedmetadata: a first frame exists before the window is shown, so it never flashes black.
+  const clip = { unsuspend: "loadeddata", start: !reduce } as const;
+  const classClip = useVideoTexture(`${dir}/${VIEWS.Classroom_WindowView.clip}.mp4`, clip);
+  const officeClip = useVideoTexture(`${dir}/${VIEWS.Office_WindowView.clip}.mp4`, clip);
 
   useMemo(() => {
     scene.traverse((o) => {
@@ -72,7 +99,7 @@ export function Rooms({ quality, onRoomClick }: { quality: Quality; onRoomClick?
         mesh.material = new MeshBasicMaterial({ map: m.map, toneMapped: false });
       } else if (mesh.name in VIEWS) {
         const name = mesh.name as keyof typeof VIEWS;
-        mesh.material = portal(name === "Classroom_WindowView" ? classView : officeView, VIEWS[name]);
+        mesh.material = backdrop(mesh, name === "Classroom_WindowView" ? classClip : officeClip, VIEWS[name]);
       } else if (GLASS.has(mesh.name)) {
         mesh.material = new MeshBasicMaterial({ color: "#dfe8ee", transparent: true, opacity: 0.06, depthWrite: false });
       } else if (mesh.name === "Sunbeam") {
@@ -81,7 +108,7 @@ export function Rooms({ quality, onRoomClick }: { quality: Quality; onRoomClick?
         });
       }
     });
-  }, [scene, classView, officeView]);
+  }, [scene, classClip, officeClip]);
 
   const click = onRoomClick && ((e: ThreeEvent<MouseEvent>) => (e.stopPropagation(), onRoomClick(e.point.z > 0 ? "teacher" : "engineer")));
 

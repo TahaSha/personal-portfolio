@@ -9,7 +9,7 @@ import { NODE } from "./nodes";
 
 const size = (dir: string) =>
   readdirSync(dir)
-    .filter((f) => /\.(glb|ktx2|jpg)$/.test(f))
+    .filter((f) => /\.(glb|ktx2|mp4)$/.test(f))
     .reduce((n, f) => n + statSync(join(dir, f)).size, 0);
 const MB = 1024 * 1024;
 
