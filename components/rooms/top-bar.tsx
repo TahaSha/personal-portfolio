@@ -1,21 +1,16 @@
 "use client";
 
 import { motion } from "motion/react";
-import posthog from "posthog-js";
 import { useEffect, type ReactNode } from "react";
 import { CvMenu } from "@/components/cv-menu";
-import { rooms, useRooms, type Side } from "@/lib/rooms/store";
+import { rooms, useRooms } from "@/lib/rooms/store";
+import { chooseSide as select } from "./choose-side";
 import "./rooms.css";
 
 const SIDES = [
   { side: "teacher", label: "Teacher" },
   { side: "engineer", label: "Engineer" },
 ] as const;
-
-function select(side: Side) {
-  rooms.select(side);
-  posthog.capture("side_selected", { side });
-}
 
 export function TopBar({ soundToggle }: { soundToggle?: ReactNode }) {
   const { side } = useRooms();

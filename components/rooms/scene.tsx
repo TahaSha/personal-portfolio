@@ -2,7 +2,12 @@
 
 import { Canvas } from "@react-three/fiber";
 import { SHOTS } from "@/lib/rooms/camera";
+import { rooms } from "@/lib/rooms/store";
+import { CameraRig } from "./camera-rig";
+import { chooseSide } from "./choose-side";
 import { PlaceholderRooms } from "./placeholder-rooms";
+
+const setCursor = (c: string) => (document.body.style.cursor = c);
 
 export function Scene() {
   return (
@@ -10,10 +15,20 @@ export function Scene() {
       shadows="percentage"
       dpr={[1, 2]}
       camera={{ fov: 38, near: 0.1, far: 100, position: SHOTS.overview.pos }}
-      onCreated={({ camera }) => camera.lookAt(...SHOTS.overview.look)}
     >
-      <color attach="background" args={["#e9e4dc"]} />
-      <PlaceholderRooms />
+      <CameraRig />
+      <group
+        onPointerOver={() => rooms.get().side === "overview" && setCursor("pointer")}
+        onPointerOut={() => setCursor("")}
+      >
+        <PlaceholderRooms
+          onRoomClick={(room) => {
+            if (rooms.get().side !== "overview") return;
+            setCursor("");
+            chooseSide(room);
+          }}
+        />
+      </group>
     </Canvas>
   );
 }
