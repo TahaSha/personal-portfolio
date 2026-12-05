@@ -8,6 +8,7 @@ import { useRooms } from "@/lib/rooms/store";
 import { supportsWebGL } from "@/lib/rooms/webgl";
 import { Fallback } from "./fallback";
 import { Loader } from "./loader";
+import { RoomMusic, SoundToggle } from "./room-music";
 import { SongCode } from "./song-code";
 import { SurfacePanel } from "./surface-panel";
 import { TopBar } from "./top-bar";
@@ -63,7 +64,7 @@ export function Experience({
           <Scene onReady={() => setReady(true)} />
         </SceneBoundary>
       </div>
-      <TopBar />
+      <TopBar soundToggle={<SoundToggle />} />
       <div className="rooms-overview" data-hidden={!onOverview} inert={!onOverview}>
         {overview}
       </div>
@@ -74,6 +75,7 @@ export function Experience({
         {monitor}
       </SurfacePanel>
       <SongCode />
+      <RoomMusic />
       <Loader progress={loaded} />
     </div>
   );

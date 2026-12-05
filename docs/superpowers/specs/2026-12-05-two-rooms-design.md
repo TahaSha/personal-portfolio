@@ -82,7 +82,8 @@ Taha has two careers, Cambridge Maths/Computing teacher and AI engineer, and wan
 - Short loading screen with real progress (drei `useProgress`), name visible immediately, and a "Download CV" link available during the load. Enters automatically when ready.
 
 ### Sound
-- Optional ambient room sound (classroom murmur by day; rain + keyboard by night), **off by default**, toggle in the top bar.
+- **Room music** (Taha, 2026-12-05; replaces "off by default"): each room plays its own song through Spotify's embed player, kept out of sight: classroom *Mathematics* (Mos Def) from 1:55, office *Can't Tell Me Nothing* (Kanye West) from the start. On by default; a speaker button at the top right mutes it and the choice is remembered. Browsers only allow sound after a click, and arriving in a room takes one. Visitors logged in to Spotify hear the full track; everyone else hears Spotify's 30 s preview (from its start, as 1:55 is past the preview). Music pauses on the overview and during camera flights. Spotify's script loads only when music is first wanted.
+- **Spotify code**: a see-through Spotify code (logo and bars, no backing) in each room's bottom-right corner; hover or focus shows "Song – Artist"; click opens the song on Spotify in a new tab.
 
 ### Accessibility and fallbacks
 - Buttons are real buttons; `Esc` returns to overview; visible focus.
@@ -90,7 +91,7 @@ Taha has two careers, Cambridge Maths/Computing teacher and AI engineer, and wan
 - No WebGL / failed load: static stills of the two rooms (rendered from Blender) with the same DOM content and CV buttons.
 
 ### Analytics
-- Keep PostHog. Events: `side_selected` {side}, `cv_downloaded` {track, from}, `sound_toggled`, `webgl_fallback_shown`, `easter_egg_played` {score}, `surface_opened` {surface: board | laptop}.
+- Keep PostHog. Events: `side_selected` {side}, `cv_downloaded` {track, from}, `sound_toggled` {on}, `webgl_fallback_shown`, `easter_egg_played` {score}, `surface_opened` {surface: board | laptop}.
 
 ## Asset pipeline
 
@@ -111,7 +112,7 @@ The taster already proves the interaction (camera flip, DOM surfaces pinned to m
 - Everything on today's site (about, stats, skills, projects, education, timeline) is redistributed onto the two surfaces: teaching items on the board, engineering items and education on the monitor, the shared "both at once" story in the overview card. Nothing is dropped except the contact form.
 - The contact form is retired; contact becomes email + LinkedIn links at the end of each surface and in the overview card.
 - Loading screen enters automatically (no "press enter").
-- Sound off by default.
+- Room music on by default, mutable (Taha's call, 2026-12-05).
 - Source art kept out of git.
 - Overview is a side-on cutaway of both rooms.
 
