@@ -13,11 +13,13 @@ export interface Orbit {
   look: Vec3;
 }
 
-// Starting values from the taster; Task 13 retunes them to the Blender scene.
+// The approved Blender renders' views, pulled back along their view lines to this fov (38).
+// Teacher: desk and teacher spot left, board right. Engineer: monitors centre, the engineer's chair
+// at the right edge (Task 14 may nudge both once the characters are in).
 export const SHOTS: Record<Side, Shot> = {
   overview: { pos: [11.5, 6.5, 0.4], look: [0, 1, 0] },
-  teacher: { pos: [0.25, 1.75, 6.7], look: [0.25, 1.5, 0.4] },
-  engineer: { pos: [-0.3, 1.75, -6.6], look: [-0.2, 1.35, -1] },
+  teacher: { pos: [-0.09, 1.57, 6.0], look: [-2.55, 1.45, 0.1] },
+  engineer: { pos: [-0.81, 1.45, -2.71], look: [0.28, 1.06, -0.5] },
 };
 
 export const TRANSITION_MS = 1600;
@@ -55,4 +57,23 @@ export function lerpOrbit(from: Orbit, to: Orbit, e: number): Orbit {
 
 export function orbitPosition(o: Orbit): Vec3 {
   return [o.r * Math.sin(o.a), o.y, o.r * Math.cos(o.a)];
+}
+
+export const LOOK_MAX = { yaw: (25 * Math.PI) / 180, pitch: (10 * Math.PI) / 180 };
+
+// Drag-to-look: a drag across the whole canvas turns the view twice the clamp, so the edge is
+// reached at half a screen. Grab semantics: drag right turns the view left (+yaw), drag down looks up.
+export function lookOffset(dx: number, dy: number, w: number, h: number): { yaw: number; pitch: number } {
+  return {
+    yaw: clamp((dx / w) * 2 * LOOK_MAX.yaw, -LOOK_MAX.yaw, LOOK_MAX.yaw),
+    pitch: clamp((dy / h) * 2 * LOOK_MAX.pitch, -LOOK_MAX.pitch, LOOK_MAX.pitch),
+  };
+}
+
+// Turn a shot's look target about the camera by a look offset.
+export function applyLook(pos: Vec3, look: Vec3, yaw: number, pitch: number): Vec3 {
+  const dx = look[0] - pos[0], dz = look[2] - pos[2];
+  const c = Math.cos(yaw), s = Math.sin(yaw);
+  const rx = c * dx + s * dz, rz = -s * dx + c * dz; // rotation about +Y, counter-clockwise from above
+  return [pos[0] + rx, look[1] + Math.hypot(dx, dz) * Math.tan(pitch), pos[2] + rz];
 }

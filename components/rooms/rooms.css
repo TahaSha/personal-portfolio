@@ -336,6 +336,10 @@
   position: absolute;
   inset: 0;
 }
+/* Horizontal drags look around the room; vertical ones still scroll the page. */
+.rooms-canvas canvas {
+  touch-action: pan-y;
+}
 .rooms-overview {
   position: absolute;
   left: max(16px, 3vw);

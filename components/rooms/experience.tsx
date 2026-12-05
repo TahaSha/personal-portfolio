@@ -53,7 +53,7 @@ export function Experience({
   if (fallbackReason) return <Fallback board={board} monitor={monitor} overview={overview} />;
 
   const onOverview = side === "overview";
-  // Placeholder rooms load no files, so "ready and nothing loading" also counts as done.
+  // "Canvas ready and nothing loading" also counts as done (covers a cached model).
   const loaded = ready && !active ? 100 : progress;
   return (
     <div className="rooms" data-side={side}>

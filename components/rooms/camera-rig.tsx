@@ -1,25 +1,34 @@
 "use client";
 
-import { useFrame } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { useFrame, useThree } from "@react-three/fiber";
+import { useEffect, useMemo, useRef } from "react";
 import { Color } from "three";
 import {
   SHOTS,
   TRANSITION_MS,
+  applyLook,
   easeInOutCubic,
   lerpOrbit,
+  lookOffset,
   orbitPosition,
   toOrbit,
   type Orbit,
 } from "@/lib/rooms/camera";
 import { rooms, type Side } from "@/lib/rooms/store";
 
-// Placeholder backgrounds until the real rooms supply their own.
+// What shows above the open-topped rooms: the classroom matches Blender's world colour.
 const BG: Record<Side, Color> = {
   overview: new Color("#e9e4dc"),
-  teacher: new Color("#f6dcbc"),
-  engineer: new Color("#0f1426"),
+  teacher: new Color("#e9e4dc"),
+  engineer: new Color("#0b0f1c"),
 };
+
+interface Look {
+  yaw: number;
+  pitch: number;
+  target: { yaw: number; pitch: number };
+  dragging: boolean;
+}
 
 interface Flight {
   from: Orbit;
@@ -34,6 +43,40 @@ export function CameraRig() {
   const cur = useRef<Orbit | null>(null);
   const flight = useRef<Flight | null>(null);
   const bg = useMemo(() => BG[rooms.get().side].clone(), []);
+  const look = useRef<Look>({ yaw: 0, pitch: 0, target: { yaw: 0, pitch: 0 }, dragging: false });
+  const el = useThree((s) => s.gl.domElement);
+
+  // Drag-to-look on the canvas, only while settled in a room. Panels sit above the canvas in the
+  // DOM, so a drag that starts on a panel never reaches these listeners.
+  useEffect(() => {
+    let start: { x: number; y: number; id: number } | null = null;
+    const release = () => {
+      start = null;
+      look.current.dragging = false;
+      look.current.target = { yaw: 0, pitch: 0 };
+    };
+    const down = (e: PointerEvent) => {
+      const { side, moving } = rooms.get();
+      if (side === "overview" || moving) return;
+      start = { x: e.clientX, y: e.clientY, id: e.pointerId };
+      look.current.dragging = true;
+    };
+    const move = (e: PointerEvent) => {
+      if (!start || e.pointerId !== start.id) return;
+      if (rooms.get().moving) return release();
+      look.current.target = lookOffset(e.clientX - start.x, e.clientY - start.y, el.clientWidth, el.clientHeight);
+    };
+    el.addEventListener("pointerdown", down);
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", release);
+    return () => {
+      el.removeEventListener("pointerdown", down);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", release);
+      window.removeEventListener("pointercancel", release);
+    };
+  }, [el]);
 
   useFrame((state, delta) => {
     const aspect = state.size.width / state.size.height;
@@ -69,9 +112,16 @@ export function CameraRig() {
       if (moving) rooms.settle();
     }
 
+    // Look-around: ease towards the drag offset, spring back to centre on release.
+    const l = look.current;
+    const k = 1 - Math.exp(-delta * (l.dragging ? 14 : 4));
+    l.yaw += (l.target.yaw - l.yaw) * k;
+    l.pitch += (l.target.pitch - l.pitch) * k;
+
     const o = cur.current;
-    state.camera.position.set(...orbitPosition(o));
-    state.camera.lookAt(...o.look);
+    const pos = orbitPosition(o);
+    state.camera.position.set(...pos);
+    state.camera.lookAt(...applyLook(pos, o.look, l.yaw, l.pitch));
   });
 
   return <primitive object={bg} attach="background" />;
