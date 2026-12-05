@@ -22,7 +22,7 @@ export function Scene({ onReady }: { onReady?: () => void }) {
   return (
     <Canvas
       dpr={[1, 2]}
-      gl={{ toneMapping: AgXToneMapping }}
+      gl={{ toneMapping: AgXToneMapping, localClippingEnabled: true }} // clipping: the sunbeam stops at the shared wall
       camera={{ fov: 38, near: 0.1, far: 100, position: SHOTS.overview.pos }}
       onCreated={() => onReady?.()}
     >

@@ -30,6 +30,8 @@ const VIEWS = {
   Office_WindowView: { clip: "window-office", shot: "engineer", out: [0, 0, 1], right: [-1, 0, 0] },
 } as const;
 type View = (typeof VIEWS)[keyof typeof VIEWS];
+// Keeps z > 0: the classroom side of the shared wall.
+const CLASSROOM_SIDE = new Plane(new Vector3(0, 0, 1), 0);
 const DEPTH = 2; // deep enough to feel outside, shallow enough that every shot (overview included) stays inside the clip
 const FILL = 0.85; // from its room's shot the window shows 85% of the clip, leaving room for look-around
 
@@ -105,6 +107,7 @@ export function Rooms({ quality, onRoomClick }: { quality: Quality; onRoomClick?
       } else if (mesh.name === "Sunbeam") {
         mesh.material = new MeshBasicMaterial({
           color: "#ffd9a0", transparent: true, opacity: 0.05, blending: AdditiveBlending, depthWrite: false, side: DoubleSide,
+          clippingPlanes: [CLASSROOM_SIDE], // the beam's foot runs through the shared wall; Cycles hid that, an additive mesh doesn't
         });
       }
     });

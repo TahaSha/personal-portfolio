@@ -22,6 +22,7 @@ export function PinSurfaces() {
     const kind = side === "teacher" ? "board" : "monitor";
 
     if (isPortrait(size.width / size.height)) {
+      el.style.visibility = "";
       el.classList.add("sheet");
       el.style.fontSize = `${surfaceFontSize(size.width - 24, kind)}px`;
       return;
@@ -32,12 +33,17 @@ export function PinSurfaces() {
     if (!geo.boundingBox) geo.computeBoundingBox();
     const { min, max } = geo.boundingBox!;
     const ndc: Array<[number, number]> = [];
+    let behind = false;
     for (const x of [min.x, max.x])
       for (const y of [min.y, max.y])
         for (const z of [min.z, max.z]) {
           corner.set(x, y, z).applyMatrix4(mesh.matrixWorld).project(camera);
           ndc.push([corner.x, corner.y]);
+          behind ||= corner.z > 1;
         }
+    // Looked away so far the surface is behind the camera: its projection flips and would cover the screen.
+    el.style.visibility = behind ? "hidden" : "";
+    if (behind) return;
     const r = projectRect(ndc, size.width, size.height);
     Object.assign(el.style, {
       left: `${r.x}px`,
