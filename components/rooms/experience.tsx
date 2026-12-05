@@ -8,6 +8,7 @@ import { useRooms } from "@/lib/rooms/store";
 import { supportsWebGL } from "@/lib/rooms/webgl";
 import { Fallback } from "./fallback";
 import { Loader } from "./loader";
+import { SongCode } from "./song-code";
 import { SurfacePanel } from "./surface-panel";
 import { TopBar } from "./top-bar";
 import "./rooms.css";
@@ -72,6 +73,7 @@ export function Experience({
       <SurfacePanel name="MonitorSurface" side="engineer" label="Engineering career">
         {monitor}
       </SurfacePanel>
+      <SongCode />
       <Loader progress={loaded} />
     </div>
   );

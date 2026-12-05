@@ -437,3 +437,52 @@
 @media (prefers-reduced-motion: reduce) {
   .rooms-loader, .loader-bar span { transition: none; }
 }
+
+/* Spotify code in the bottom-right corner of each room; the song shows on hover/focus */
+.song-code {
+  position: absolute;
+  right: max(16px, 3vw);
+  bottom: max(16px, 3vw);
+  z-index: 5;
+  display: block;
+  animation: song-in 0.45s ease-out;
+}
+.song-code img {
+  display: block;
+  width: 200px;
+  height: auto;
+  opacity: 0.6;
+  mix-blend-mode: multiply; /* the white backing disappears into the classroom */
+  transition: opacity 0.2s;
+}
+.song-code[data-side="engineer"] img { mix-blend-mode: screen; }
+.song-code:hover img,
+.song-code:focus-visible img { opacity: 0.95; }
+.song-code:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 6px; }
+.song-tip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(15, 20, 38, 0.85);
+  color: #fff;
+  font-size: 13px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.song-code:hover .song-tip,
+.song-code:focus-visible .song-tip { opacity: 1; transform: none; }
+@keyframes song-in { from { opacity: 0; } }
+/* portrait: sit above the bottom sheet */
+@media (max-aspect-ratio: 9/10) {
+  .song-code { bottom: calc(54vh + 24px); }
+  .song-code img { width: 150px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .song-code { animation: none; }
+  .song-code img, .song-tip { transition: none; }
+}
