@@ -65,6 +65,8 @@ Taha has two careers, Cambridge Maths/Computing teacher and AI engineer, and wan
 - Portrait screens: camera pulls back and the scene sits in the top half; content becomes a bottom sheet.
 - Post-processing: tone mapping (AgX or ACES), subtle bloom on the monitor/lamp/window, vignette, light film grain. Off or reduced on low-tier devices.
 - Small touches: character's head follows the pointer slightly; coffee steam; real-time wall clock; dust motes in the classroom sunbeam; rain on the office window.
+- **Look around** (added 2026-12-05): once the camera has settled in a room, dragging (mouse or touch) turns the view a little, about ±25° sideways and ±10° up and down, and eases back when let go. The camera stays in place and only turns. Off while a content panel is being scrolled or the camera is flying. Baked lighting doesn't depend on the viewing angle, so the rooms still look right from any angle in that range.
+- **Easter egg** (added 2026-12-05, later): clicking the office's portrait monitor plays a small original offline-style endless runner on that screen. One-button jump, our own pixel art (for example a coffee cup hopping over bugs), score and best score. It is not a copy of Chrome's dinosaur game (no dinosaur, no Google art or name). Space/Enter or tap to jump, `Esc` leaves. The monitor is a real focusable button for keyboard users. Event `easter_egg_played` {score}.
 
 ### Content surfaces
 - The whiteboard and monitor content are ordinary server-rendered DOM sections (outside the canvas), positioned every frame over the projected rectangle of the board/monitor mesh (the taster's method). Chosen over drei `<Html>` because the content stays SSR'd and indexable.
@@ -86,7 +88,7 @@ Taha has two careers, Cambridge Maths/Computing teacher and AI engineer, and wan
 - No WebGL / failed load: static stills of the two rooms (rendered from Blender) with the same DOM content and CV buttons.
 
 ### Analytics
-- Keep PostHog. Events: `side_selected` {side}, `cv_downloaded` {track, from}, `sound_toggled`, `webgl_fallback_shown`.
+- Keep PostHog. Events: `side_selected` {side}, `cv_downloaded` {track, from}, `sound_toggled`, `webgl_fallback_shown`, `easter_egg_played` {score}.
 
 ## Asset pipeline
 
