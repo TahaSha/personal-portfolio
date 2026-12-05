@@ -8,6 +8,7 @@ import { useRooms } from "@/lib/rooms/store";
 import { supportsWebGL } from "@/lib/rooms/webgl";
 import { Fallback } from "./fallback";
 import { Loader } from "./loader";
+import { LookHint } from "./look-hint";
 import { RoomMusic, SoundToggle } from "./room-music";
 import { SongCode } from "./song-code";
 import { SurfacePanel } from "./surface-panel";
@@ -75,6 +76,7 @@ export function Experience({
         {monitor}
       </SurfacePanel>
       <SongCode />
+      <LookHint />
       <RoomMusic />
       <Loader progress={loaded} />
     </div>

@@ -49,22 +49,22 @@ export function CameraRig() {
   // Drag-to-look on the canvas, only while settled in a room. Panels sit above the canvas in the
   // DOM, so a drag that starts on a panel never reaches these listeners.
   useEffect(() => {
-    let start: { x: number; y: number; id: number } | null = null;
+    // The view stays where it is let go; the next drag carries on from there.
+    let start: { x: number; y: number; id: number; from: { yaw: number; pitch: number } } | null = null;
     const release = () => {
       start = null;
       look.current.dragging = false;
-      look.current.target = { yaw: 0, pitch: 0 };
     };
     const down = (e: PointerEvent) => {
       const { side, moving } = rooms.get();
       if (side === "overview" || moving) return;
-      start = { x: e.clientX, y: e.clientY, id: e.pointerId };
+      start = { x: e.clientX, y: e.clientY, id: e.pointerId, from: look.current.target };
       look.current.dragging = true;
     };
     const move = (e: PointerEvent) => {
       if (!start || e.pointerId !== start.id) return;
       if (rooms.get().moving) return release();
-      look.current.target = lookOffset(e.clientX - start.x, e.clientY - start.y, el.clientWidth, el.clientHeight);
+      look.current.target = lookOffset(e.clientX - start.x, e.clientY - start.y, el.clientWidth, el.clientHeight, start.from);
     };
     el.addEventListener("pointerdown", down);
     window.addEventListener("pointermove", move);
@@ -85,6 +85,8 @@ export function CameraRig() {
     if (side !== target.current) {
       // Retarget from wherever the camera is now, so a mid-flight change never jumps.
       target.current = side;
+      look.current.target = { yaw: 0, pitch: 0 }; // every room view starts centred
+      look.current.dragging = false;
       flight.current = {
         from: cur.current ?? toOrbit(SHOTS[side], aspect),
         to: toOrbit(SHOTS[side], aspect),
@@ -112,7 +114,7 @@ export function CameraRig() {
       if (moving) rooms.settle();
     }
 
-    // Look-around: ease towards the drag offset, spring back to centre on release.
+    // Look-around: ease towards the drag offset (and back to centre during a flight).
     const l = look.current;
     const k = 1 - Math.exp(-delta * (l.dragging ? 14 : 4));
     l.yaw += (l.target.yaw - l.yaw) * k;

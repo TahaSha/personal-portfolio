@@ -517,3 +517,42 @@
   opacity: 0;
   pointer-events: none;
 }
+
+/* Look-around hint, bottom centre of each room until the first drag */
+.look-hint {
+  position: absolute;
+  left: 50%;
+  bottom: max(16px, 3vw);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 28px rgba(10, 14, 30, 0.16);
+  color: #1d2433;
+  font: 600 14px var(--font-sans), sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: song-in 0.45s ease-out;
+}
+.look-hint[data-side="engineer"] {
+  background: rgba(22, 27, 46, 0.78);
+  color: #dbe3f5;
+}
+.look-hint svg { animation: look-sway 1.8s ease-in-out infinite; }
+@keyframes look-sway {
+  0%, 100% { transform: translateX(-4px) rotate(-8deg); }
+  50% { transform: translateX(4px) rotate(8deg); }
+}
+@media (max-aspect-ratio: 9/10) {
+  .look-hint { bottom: calc(54vh + 84px); } /* above the Spotify code */
+}
+@media (prefers-reduced-motion: reduce) {
+  .look-hint, .look-hint svg { animation: none; }
+}

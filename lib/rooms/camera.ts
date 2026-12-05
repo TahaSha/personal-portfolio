@@ -59,14 +59,21 @@ export function orbitPosition(o: Orbit): Vec3 {
   return [o.r * Math.sin(o.a), o.y, o.r * Math.cos(o.a)];
 }
 
-export const LOOK_MAX = { yaw: (25 * Math.PI) / 180, pitch: (10 * Math.PI) / 180 };
+// The rooms are open cutaway sets (no ceiling, no far walls): past ~30° sideways or 10° up the view leaves the set.
+export const LOOK_MAX = { yaw: (30 * Math.PI) / 180, pitch: (10 * Math.PI) / 180 };
 
-// Drag-to-look: a drag across the whole canvas turns the view twice the clamp, so the edge is
-// reached at half a screen. Grab semantics: drag right turns the view left (+yaw), drag down looks up.
-export function lookOffset(dx: number, dy: number, w: number, h: number): { yaw: number; pitch: number } {
+// Drag-to-look: a drag across the whole canvas turns the view 60° (20° vertically), starting from
+// wherever the view was left. Grab semantics: drag right turns the view left (+yaw), drag down looks up.
+export function lookOffset(
+  dx: number,
+  dy: number,
+  w: number,
+  h: number,
+  from: { yaw: number; pitch: number } = { yaw: 0, pitch: 0 },
+): { yaw: number; pitch: number } {
   return {
-    yaw: clamp((dx / w) * 2 * LOOK_MAX.yaw, -LOOK_MAX.yaw, LOOK_MAX.yaw),
-    pitch: clamp((dy / h) * 2 * LOOK_MAX.pitch, -LOOK_MAX.pitch, LOOK_MAX.pitch),
+    yaw: clamp(from.yaw + (dx / w) * 2 * LOOK_MAX.yaw, -LOOK_MAX.yaw, LOOK_MAX.yaw),
+    pitch: clamp(from.pitch + (dy / h) * 2 * LOOK_MAX.pitch, -LOOK_MAX.pitch, LOOK_MAX.pitch),
   };
 }
 

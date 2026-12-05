@@ -44,13 +44,20 @@ test("easing is clamped at the ends", () => {
   expect(easeInOutCubic(1)).toBe(1);
 });
 
-test("look offset is clamped to ±25° yaw and ±10° pitch", () => {
+test("look offset is clamped to ±30° yaw and ±10° pitch", () => {
   const deg = (r: number) => (r * 180) / Math.PI;
-  expect(deg(lookOffset(1000, 1000, 1000, 800).yaw)).toBeCloseTo(25);
-  expect(deg(lookOffset(-5000, 0, 1000, 800).yaw)).toBeCloseTo(-25);
+  expect(deg(lookOffset(5000, 1000, 1000, 800).yaw)).toBeCloseTo(30);
+  expect(deg(lookOffset(-5000, 0, 1000, 800).yaw)).toBeCloseTo(-30);
   expect(deg(lookOffset(0, -5000, 1000, 800).pitch)).toBeCloseTo(-10);
-  expect(deg(lookOffset(250, 200, 1000, 800).yaw)).toBeCloseTo(12.5);
+  expect(deg(lookOffset(250, 200, 1000, 800).yaw)).toBeCloseTo(15);
   expect(deg(lookOffset(250, 200, 1000, 800).pitch)).toBeCloseTo(5);
+});
+
+test("a new drag carries on from where the view was left", () => {
+  const deg = (r: number) => (r * 180) / Math.PI;
+  const first = lookOffset(250, 0, 1000, 800);
+  expect(deg(lookOffset(100, 0, 1000, 800, first).yaw)).toBeCloseTo(21);
+  expect(deg(lookOffset(5000, 0, 1000, 800, first).yaw)).toBeCloseTo(30);
 });
 
 test("applyLook turns about the camera and keeps zero offset still", () => {
