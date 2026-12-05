@@ -35,6 +35,8 @@ export function CvMenu({
       cv_label: cv.label,
       source,
     });
+  // In the rooms top bar, phones get an icon-only button (name kept for screen readers).
+  const label = side ? <span className="max-sm:sr-only">Download CV</span> : "Download CV";
   const buttonClass = cn(size === "lg" ? "h-11 px-6 text-sm" : "h-9 px-4", className);
 
   if (cvs.length === 1) {
@@ -43,7 +45,7 @@ export function CvMenu({
       <Button variant="outline" className={buttonClass} asChild>
         <a href={cv.file} download onClick={() => track(cv)}>
           <Download strokeWidth={1.5} data-icon="inline-start" />
-          Download CV
+          {label}
         </a>
       </Button>
     );
@@ -54,7 +56,7 @@ export function CvMenu({
       <DropdownMenuTrigger asChild>
         <Button variant="outline" className={buttonClass}>
           <Download strokeWidth={1.5} data-icon="inline-start" />
-          Download CV
+          {label}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-52">
