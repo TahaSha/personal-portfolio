@@ -9,6 +9,7 @@ import {
   applyLook,
   easeInOutCubic,
   lerpOrbit,
+  LOOK_RIGHT,
   lookOffset,
   orbitPosition,
   toOrbit,
@@ -50,7 +51,7 @@ export function CameraRig() {
   // DOM, so a drag that starts on a panel never reaches these listeners.
   useEffect(() => {
     // The view stays where it is let go; the next drag carries on from there.
-    let start: { x: number; y: number; id: number; from: { yaw: number; pitch: number } } | null = null;
+    let start: { x: number; y: number; id: number; from: { yaw: number; pitch: number }; right: number } | null = null;
     const release = () => {
       start = null;
       look.current.dragging = false;
@@ -58,13 +59,13 @@ export function CameraRig() {
     const down = (e: PointerEvent) => {
       const { side, moving } = rooms.get();
       if (side === "overview" || moving) return;
-      start = { x: e.clientX, y: e.clientY, id: e.pointerId, from: look.current.target };
+      start = { x: e.clientX, y: e.clientY, id: e.pointerId, from: look.current.target, right: LOOK_RIGHT[side] };
       look.current.dragging = true;
     };
     const move = (e: PointerEvent) => {
       if (!start || e.pointerId !== start.id) return;
       if (rooms.get().moving) return release();
-      look.current.target = lookOffset(e.clientX - start.x, e.clientY - start.y, el.clientWidth, el.clientHeight, start.from);
+      look.current.target = lookOffset(e.clientX - start.x, e.clientY - start.y, el.clientWidth, el.clientHeight, start.from, start.right);
     };
     el.addEventListener("pointerdown", down);
     window.addEventListener("pointermove", move);

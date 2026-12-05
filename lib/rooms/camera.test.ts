@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { SHOTS, WALL_HALF_LENGTH, applyLook, easeInOutCubic, lerpOrbit, lookOffset, orbitPosition, toOrbit } from "./camera";
+import { LOOK_RIGHT, SHOTS, WALL_HALF_LENGTH, applyLook, easeInOutCubic, lerpOrbit, lookOffset, orbitPosition, toOrbit } from "./camera";
 
 const L = 16 / 10;
 
@@ -58,6 +58,13 @@ test("a new drag carries on from where the view was left", () => {
   const first = lookOffset(250, 0, 1000, 800);
   expect(deg(lookOffset(100, 0, 1000, 800, first).yaw)).toBeCloseTo(21);
   expect(deg(lookOffset(5000, 0, 1000, 800, first).yaw)).toBeCloseTo(30);
+});
+
+test("the office turns up to 120° right, still 30° left", () => {
+  const deg = (r: number) => (r * 180) / Math.PI;
+  expect(deg(lookOffset(-5000, 0, 1000, 800, undefined, LOOK_RIGHT.engineer).yaw)).toBeCloseTo(-120);
+  expect(deg(lookOffset(5000, 0, 1000, 800, undefined, LOOK_RIGHT.engineer).yaw)).toBeCloseTo(30);
+  expect(deg(lookOffset(-5000, 0, 1000, 800, undefined, LOOK_RIGHT.teacher).yaw)).toBeCloseTo(-30);
 });
 
 test("applyLook turns about the camera and keeps zero offset still", () => {

@@ -61,6 +61,8 @@ export function orbitPosition(o: Orbit): Vec3 {
 
 // The rooms are open cutaway sets (no ceiling, no far walls): past ~30° sideways or 10° up the view leaves the set.
 export const LOOK_MAX = { yaw: (30 * Math.PI) / 180, pitch: (10 * Math.PI) / 180 };
+// How far right each room turns. The office's −x wall is closed, so it turns on round to face the print and its picture light (~115°).
+export const LOOK_RIGHT = { teacher: LOOK_MAX.yaw, engineer: (120 * Math.PI) / 180 };
 
 // Drag-to-look: a drag across the whole canvas turns the view 60° (20° vertically), starting from
 // wherever the view was left. Grab semantics: drag right turns the view left (+yaw), drag down looks up.
@@ -70,9 +72,10 @@ export function lookOffset(
   w: number,
   h: number,
   from: { yaw: number; pitch: number } = { yaw: 0, pitch: 0 },
+  right: number = LOOK_MAX.yaw,
 ): { yaw: number; pitch: number } {
   return {
-    yaw: clamp(from.yaw + (dx / w) * 2 * LOOK_MAX.yaw, -LOOK_MAX.yaw, LOOK_MAX.yaw),
+    yaw: clamp(from.yaw + (dx / w) * 2 * LOOK_MAX.yaw, -right, LOOK_MAX.yaw),
     pitch: clamp(from.pitch + (dy / h) * 2 * LOOK_MAX.pitch, -LOOK_MAX.pitch, LOOK_MAX.pitch),
   };
 }
