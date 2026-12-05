@@ -205,3 +205,120 @@
 @media (prefers-reduced-motion: reduce) {
   .code .cursor { animation: none; }
 }
+
+/* Top bar */
+.rooms-top {
+  position: fixed;
+  inset: 14px 14px auto;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.rooms-top > * {
+  pointer-events: auto;
+}
+.rooms-top .home {
+  position: absolute;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 8px 28px rgba(10, 14, 30, 0.16);
+  font: 600 18px var(--font-sans), sans-serif;
+  color: #1d2433;
+  cursor: pointer;
+}
+.rooms-top .tog {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 28px rgba(10, 14, 30, 0.16);
+  transition: background 0.5s;
+}
+.rooms-top .tog button {
+  position: relative;
+  border: 0;
+  background: none;
+  padding: 0 22px;
+  min-height: 44px;
+  border-radius: 999px;
+  font: 600 15px var(--font-sans), sans-serif;
+  color: #1d2433;
+  cursor: pointer;
+  transition: color 0.35s;
+}
+.rooms-top .tog button[aria-pressed="true"] {
+  color: #fff;
+}
+.rooms-top .tog-label {
+  position: relative;
+}
+.rooms-top .thumb {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #c4492f;
+}
+.rooms-top .thumb[data-side="engineer"] {
+  background: #2f5bd3;
+}
+.rooms-top[data-side="engineer"] .tog {
+  background: rgba(22, 27, 46, 0.78);
+}
+.rooms-top[data-side="engineer"] .tog button {
+  color: #dbe3f5;
+}
+.rooms-top .tog button:focus-visible,
+.rooms-top .home:focus-visible {
+  outline: 3px solid #ffb347;
+  outline-offset: 2px;
+}
+.rooms-actions {
+  position: absolute;
+  right: 0;
+  display: flex;
+  gap: 8px;
+}
+
+/* Surface panels (positioned per frame in Task 8; bottom sheet on portrait) */
+.screen {
+  position: fixed;
+  z-index: 4;
+  overflow-y: auto;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.screen.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+.screen.sheet {
+  left: 12px !important;
+  right: 12px;
+  bottom: 12px;
+  top: auto !important;
+  width: auto !important;
+  height: 54vh !important;
+  border-radius: 18px;
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 600px) {
+  .rooms-top .tog button { padding: 0 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen, .rooms-top .tog, .rooms-top .tog button { transition: none; }
+}
