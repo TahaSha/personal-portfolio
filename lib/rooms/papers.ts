@@ -4,27 +4,37 @@ import type { Vec3 } from "./camera";
 export type PaperKind = "role" | "certs" | "photos" | "skills" | "projects" | "education";
 export interface Paper {
   id: string;
+  /** Short text on the paper and the card's heading. */
   label: string;
+  /** Unique accessible name (two roles share a school, so roles carry their dates). */
+  name: string;
   kind: PaperKind;
   role?: Role;
 }
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const rolePaper = (role: Role): Paper => ({ id: `${slug(role.org)}-${slug(role.start)}`, label: role.org, kind: "role", role });
+const rolePaper = (role: Role): Paper => ({
+  id: `${slug(role.org)}-${slug(role.start)}`,
+  label: role.org,
+  name: `${role.org}, ${role.start} – ${role.end}`,
+  kind: "role",
+  role,
+});
+const other = (id: string, label: string, kind: PaperKind): Paper => ({ id, label, name: label, kind });
 
 // Board order: what Tab steps through and what next / previous flips through.
 export const PAPERS: Record<"teacher" | "engineer", Paper[]> = {
   teacher: [
     ...teachingRoles.map(rolePaper),
-    { id: "certifications", label: "Certifications", kind: "certs" },
-    { id: "teaching-photos", label: "Teaching photos", kind: "photos" },
-    { id: "teaching-skills", label: "Teaching skills", kind: "skills" },
+    other("certifications", "Certifications", "certs"),
+    other("teaching-photos", "Teaching photos", "photos"),
+    other("teaching-skills", "Teaching skills", "skills"),
   ],
   engineer: [
     ...engineeringRoles.map(rolePaper),
-    { id: "projects", label: "Projects", kind: "projects" },
-    { id: "skills", label: "Skills", kind: "skills" },
-    { id: "education", label: "Education", kind: "education" },
+    other("projects", "Projects", "projects"),
+    other("skills", "Skills", "skills"),
+    other("education", "Education", "education"),
   ],
 };
 

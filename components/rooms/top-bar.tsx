@@ -17,7 +17,9 @@ export function TopBar({ soundToggle }: { soundToggle?: ReactNode }) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && rooms.get().side !== "overview") select("overview");
+      const { side, paper } = rooms.get();
+      // With a card open, Esc belongs to the card.
+      if (e.key === "Escape" && side !== "overview" && paper === null) select("overview");
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);

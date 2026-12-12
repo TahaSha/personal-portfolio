@@ -8,7 +8,11 @@ test("rooms hold the agreed papers in order", () => {
   expect(PAPERS.teacher.map((p) => p.kind)).toEqual(["role", "role", "role", "role", "role", "certs", "photos", "skills"]);
   expect(PAPERS.engineer.map((p) => p.kind)).toEqual(["role", "role", "role", "projects", "skills", "education"]);
   expect(PAPERS.teacher[0].label).toBe(teachingRoles[0].org);
-  expect(new Set([...PAPERS.teacher, ...PAPERS.engineer].map((p) => p.id)).size).toBe(14);
+  const all = [...PAPERS.teacher, ...PAPERS.engineer];
+  expect(new Set(all.map((p) => p.id)).size).toBe(14);
+  expect(new Set(all.map((p) => p.name)).size).toBe(14); // two roles share a school, so names carry dates
+  expect(PAPERS.teacher[0].name).toBe(`${teachingRoles[0].org}, ${teachingRoles[0].start} – ${teachingRoles[0].end}`);
+  expect(PAPERS.teacher[5].name).toBe("Certifications");
 });
 
 test("board slots stay on the board and never overlap", () => {

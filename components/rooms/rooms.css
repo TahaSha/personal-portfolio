@@ -556,3 +556,150 @@
 @media (prefers-reduced-motion: reduce) {
   .look-hint, .look-hint svg { animation: none; }
 }
+
+/* Pinned papers: keyboard list (visually hidden; the focused paper lifts in the scene and names itself here) */
+.paper-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.paper-list button {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.paper-list button:focus-visible {
+  z-index: 5;
+  left: 50%;
+  bottom: 22px;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  translate: -50% 0;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(15, 20, 30, 0.82);
+  color: #fff;
+  font: 500 14px var(--font-sans), system-ui, sans-serif;
+  outline: 3px solid #ffb347;
+  outline-offset: 2px;
+}
+
+/* Career card dialog */
+.card {
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+  max-width: min(92vw, 560px);
+  width: 100%;
+  font-size: 15px;
+}
+.card[open] {
+  animation: card-in 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.card::backdrop {
+  background: rgba(10, 12, 18, 0.5);
+}
+@keyframes card-in {
+  from { opacity: 0; scale: 0.7; translate: 0 30px; }
+}
+.card > div {
+  display: flex;
+  flex-direction: column;
+  max-height: min(82dvh, 720px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+.card-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.card-paper > .board {
+  position: relative;
+  background: #fffdf5;
+  rotate: -1.5deg;
+  padding: 1.6em 1.8em 0.8em;
+}
+.card-paper > .board::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff8a80, #c62828 60%);
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.3);
+}
+.card-paper article {
+  border-top: 0;
+  padding-top: 0;
+}
+.card-term .card-body {
+  padding-bottom: 0.6em;
+}
+.card-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.6em 0;
+  font-size: 13px;
+}
+.card-term .card-nav {
+  padding: 0.5em 1em;
+  border-top: 1px solid #30363d;
+}
+.card-nav span {
+  margin-right: auto;
+  order: -1;
+  opacity: 0.7;
+}
+.card-nav button {
+  min-width: 40px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid currentColor;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  opacity: 0.8;
+}
+.card-nav button:hover { opacity: 1; }
+.card-nav button:focus-visible {
+  outline: 3px solid #ffb347;
+  outline-offset: 2px;
+}
+
+/* Phones: the card is a bottom sheet */
+@media (orientation: portrait) {
+  .card {
+    max-width: none;
+    width: 100%;
+    margin: auto 0 0;
+  }
+  .card > div {
+    max-height: 80dvh;
+    border-radius: 18px 18px 0 0;
+  }
+  .card-paper > .board {
+    rotate: none;
+    padding: 1.4em 1.2em 0.6em;
+  }
+  .card[open] {
+    animation-name: sheet-in;
+  }
+  @keyframes sheet-in {
+    from { translate: 0 100%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card[open] { animation: none; }
+}
