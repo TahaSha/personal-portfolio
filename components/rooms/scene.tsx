@@ -12,6 +12,7 @@ import { Effects } from "./effects";
 import { Papers } from "./papers";
 import { PinSurfaces } from "./pin-surfaces";
 import { Rooms, type Quality } from "./rooms";
+import { SurfaceText } from "./surface-text";
 
 const setCursor = (c: string) => (document.body.style.cursor = c);
 // Phones get the 1K model; the model choice never changes mid-visit, only the effects do.
@@ -45,6 +46,7 @@ export function Scene({ onReady }: { onReady?: () => void }) {
           />
         </group>
         <Papers />
+        <SurfaceText />
         <Effects quality={quality} />
       </Suspense>
     </Canvas>
