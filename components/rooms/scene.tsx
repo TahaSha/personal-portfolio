@@ -9,6 +9,7 @@ import { rooms } from "@/lib/rooms/store";
 import { CameraRig } from "./camera-rig";
 import { chooseSide } from "./choose-side";
 import { Effects } from "./effects";
+import { Papers } from "./papers";
 import { PinSurfaces } from "./pin-surfaces";
 import { Rooms, type Quality } from "./rooms";
 
@@ -43,6 +44,7 @@ export function Scene({ onReady }: { onReady?: () => void }) {
             }}
           />
         </group>
+        <Papers />
         <Effects quality={quality} />
       </Suspense>
     </Canvas>

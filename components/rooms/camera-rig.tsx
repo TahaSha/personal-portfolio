@@ -57,8 +57,8 @@ export function CameraRig() {
       look.current.dragging = false;
     };
     const down = (e: PointerEvent) => {
-      const { side, moving } = rooms.get();
-      if (side === "overview" || moving) return;
+      const { side, moving, paper } = rooms.get();
+      if (side === "overview" || moving || paper !== null) return; // no look-around behind an open card
       start = { x: e.clientX, y: e.clientY, id: e.pointerId, from: look.current.target, right: LOOK_RIGHT[side] };
       look.current.dragging = true;
     };
