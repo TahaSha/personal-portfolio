@@ -63,7 +63,7 @@ function noteSlots(f: Frame): Slot[] {
     { x: -hw + 0.03, y: -0.11, tilt: -0.04 },
     { x: hw - 0.02, y: -0.04, tilt: 0.05 },
   ];
-
+}
 
 function wrap(ctx: CanvasRenderingContext2D, text: string, maxW: number): string[] {
   const lines: string[] = [];
