@@ -12,7 +12,7 @@ export const monitorHeadline = (): string[] => [
   engineeringRoles[0].title,
   "",
   "❯ ls ~/notes",
-  "the sticky notes round this screen",
+  "click a sticky note to open it",
   "",
   "❯ ",
 ];

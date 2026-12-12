@@ -7,6 +7,7 @@ import { SHOTS } from "@/lib/rooms/camera";
 import { fromFrame, surfaceFrame } from "@/lib/rooms/frame";
 import { boardHeadline, monitorHeadline } from "@/lib/rooms/headlines";
 import { NODE } from "@/lib/rooms/nodes";
+import { wrap } from "./papers";
 
 type Draw = (ctx: CanvasRenderingContext2D, w: number, h: number, cursor: boolean) => void;
 
@@ -32,15 +33,16 @@ export function SurfaceText() {
     if (!fonts) return null;
     const hand = fonts["--font-hand"], term = fonts["--font-term"];
     return {
-      [NODE.boardSurface]: (ctx, w) => {
-        const [title, ...rest] = boardHeadline();
+      [NODE.boardSurface]: (ctx, w, h) => {
+        // The baked whiteboard already has "Teaching since 2017" in marker; add the stats in the clear
+        // space right of the worked equation.
+        const [, ...rest] = boardHeadline();
         ctx.textBaseline = "top";
         ctx.fillStyle = "#c4492f";
-        ctx.font = `${Math.round(w * 0.1)}px ${hand}`;
-        ctx.fillText(title, w * 0.07, w * 0.07);
-        ctx.fillStyle = "#2251a8";
-        ctx.font = `${Math.round(w * 0.05)}px ${hand}`;
-        rest.forEach((l, i) => ctx.fillText(l, w * 0.08, w * (0.2 + i * 0.065)));
+        ctx.font = `${Math.round(w * 0.034)}px ${hand}`;
+        rest
+          .flatMap((l) => wrap(ctx, l, w * 0.25))
+          .forEach((l, i) => ctx.fillText(l, w * 0.3, h * 0.19 + i * w * 0.042));
       },
       [NODE.monitorSurface]: (ctx, w, h, cursor) => {
         ctx.fillStyle = "#0d1117";

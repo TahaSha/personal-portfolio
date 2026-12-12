@@ -59,13 +59,13 @@ function noteSlots(f: Frame): Slot[] {
     { x: -0.22, y: hh - 0.02, tilt: -0.05 },
     { x: -0.04, y: hh - 0.012, tilt: 0.04 },
     { x: 0.16, y: hh - 0.025, tilt: -0.02 },
-    { x: -hw + 0.02, y: 0.02, tilt: 0.06 },
-    { x: -hw + 0.03, y: -0.11, tilt: -0.04 },
-    { x: hw - 0.02, y: -0.04, tilt: 0.05 },
+    { x: -hw - 0.025, y: 0.04, tilt: 0.06 },
+    { x: -hw - 0.02, y: -0.08, tilt: -0.04 },
+    { x: hw + 0.025, y: -0.02, tilt: 0.05 },
   ];
 }
 
-function wrap(ctx: CanvasRenderingContext2D, text: string, maxW: number): string[] {
+export function wrap(ctx: CanvasRenderingContext2D, text: string, maxW: number): string[] {
   const lines: string[] = [];
   let line = "";
   for (const word of text.split(" ")) {
@@ -77,6 +77,8 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, maxW: number): string
   }
   return [...lines, line];
 }
+
+const year = (d: string) => d.match(/\d{4}/)?.[0] ?? "now"; // "Sept 2025" → 2025, "Present" → now
 
 // The paper's face: handwritten label, a few ruled lines, and (for roles) the years.
 function paperTexture(p: Paper, room: Room, font: string): CanvasTexture {
@@ -93,19 +95,22 @@ function paperTexture(p: Paper, room: Room, font: string): CanvasTexture {
   }
   ctx.fillStyle = "#1f2a44";
   ctx.textAlign = "center";
-  ctx.font = `${note ? 40 : 38}px ${font}`;
-  const lines = wrap(ctx, p.label, c.width - 36).slice(0, 3);
-  const top = note ? 92 : 70;
-  lines.forEach((l, i) => ctx.fillText(l, c.width / 2, top + i * 40));
+  ctx.font = `${note ? 54 : 38}px ${font}`;
+  // A note is small on screen: just the company's short name ("Snappers"), not "Snappers, AI Cybersecurity".
+  const text = note ? p.label.split(",")[0] : p.label;
+  const lines = wrap(ctx, text, c.width - 36).slice(0, 3);
+  const top = note ? 96 : 70;
+  const step = note ? 52 : 40;
+  lines.forEach((l, i) => ctx.fillText(l, c.width / 2, top + i * step));
   if (p.role) {
-    ctx.font = `28px ${font}`;
+    ctx.font = `${note ? 40 : 28}px ${font}`;
     ctx.fillStyle = "#c4492f";
-    ctx.fillText(`${p.role.start.slice(-4)} – ${p.role.end.slice(-4)}`, c.width / 2, top + lines.length * 40 + 6);
+    ctx.fillText(`${year(p.role.start)} – ${year(p.role.end)}`, c.width / 2, top + lines.length * step + 6);
   }
   if (!note) {
     ctx.strokeStyle = "rgba(31,42,68,0.18)";
     ctx.lineWidth = 2;
-    for (let y = top + lines.length * 40 + 40; y < c.height - 20; y += 22) {
+    for (let y = top + lines.length * step + 40; y < c.height - 20; y += 22) {
       ctx.beginPath();
       ctx.moveTo(28, y);
       ctx.lineTo(c.width - 28 - ((y * 7) % 60), y);

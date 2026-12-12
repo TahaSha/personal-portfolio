@@ -455,9 +455,7 @@
 .song-code:hover .song-tip,
 .song-code:focus-visible .song-tip { opacity: 1; transform: none; }
 @keyframes song-in { from { opacity: 0; } }
-/* portrait: sit above the bottom sheet */
 @media (max-aspect-ratio: 9/10) {
-  .song-code { bottom: calc(54vh + 24px); }
   .song-mark { width: 150px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -525,7 +523,7 @@
   50% { transform: translateX(4px) rotate(8deg); }
 }
 @media (max-aspect-ratio: 9/10) {
-  .look-hint { bottom: calc(54vh + 84px); } /* above the Spotify code */
+  .look-hint { bottom: 84px; } /* above the Spotify code */
 }
 @media (prefers-reduced-motion: reduce) {
   .look-hint, .look-hint svg { animation: none; }
@@ -565,6 +563,7 @@
 
 /* Career card dialog */
 .card {
+  margin: auto; /* the global reset zeroes margins, which un-centres modal dialogs */
   padding: 0;
   border: 0;
   background: none;
@@ -589,6 +588,7 @@
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
 }
 .card-body {
+  overflow-x: hidden; /* tilted polaroids would otherwise add a sideways scrollbar */
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
