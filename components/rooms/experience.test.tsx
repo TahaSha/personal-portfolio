@@ -5,15 +5,30 @@ import { Experience } from "./experience";
 import { Loader } from "./loader";
 
 vi.mock("posthog-js", () => ({ default: { capture: vi.fn() } }));
-vi.mock("@/lib/rooms/webgl", () => ({ supportsWebGL: () => false }));
-afterEach(cleanup);
+const gl = vi.hoisted(() => ({ on: false }));
+vi.mock("@/lib/rooms/webgl", () => ({ supportsWebGL: () => gl.on }));
+vi.mock("next/dynamic", () => ({ default: () => () => null })); // no 3D scene in jsdom
+afterEach(() => {
+  cleanup();
+  gl.on = false;
+});
+const cards = { teacher: [<p key="t">TEACHER CARD</p>], engineer: [<p key="e">ENGINEER CARD</p>] };
 
 test("no WebGL shows the fallback with all content and both CVs", () => {
-  render(<Experience board={<p>BOARD</p>} monitor={<p>MONITOR</p>} overview={<p>OVERVIEW</p>} />);
+  render(<Experience board={<p>BOARD</p>} monitor={<p>MONITOR</p>} overview={<p>OVERVIEW</p>} cards={cards} />);
   expect(screen.getByText("BOARD")).toBeVisible();
   expect(screen.getByText("MONITOR")).toBeVisible();
   expect(screen.getByText("OVERVIEW")).toBeVisible();
   expect(posthog.capture).toHaveBeenCalledWith("webgl_fallback_shown", { reason: "no_webgl" });
+});
+
+test("with WebGL, both rooms' cards are in the page and the old panels are gone", () => {
+  gl.on = true;
+  render(<Experience board={<p>BOARD</p>} monitor={<p>MONITOR</p>} overview={<p>OVERVIEW</p>} cards={cards} />);
+  expect(screen.getByText("TEACHER CARD")).toBeInTheDocument();
+  expect(screen.getByText("ENGINEER CARD")).toBeInTheDocument();
+  expect(screen.queryByText("BOARD")).toBeNull();
+  expect(screen.queryByRole("region", { name: "Teaching career" })).toBeNull();
 });
 
 test("loader offers both CVs before the scene is ready", () => {

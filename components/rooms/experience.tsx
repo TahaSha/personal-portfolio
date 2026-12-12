@@ -9,9 +9,9 @@ import { supportsWebGL } from "@/lib/rooms/webgl";
 import { Fallback } from "./fallback";
 import { Loader } from "./loader";
 import { LookHint } from "./look-hint";
+import { PaperDialog } from "./paper-dialog";
 import { RoomMusic, SoundToggle } from "./room-music";
 import { SongCode } from "./song-code";
-import { SurfacePanel } from "./surface-panel";
 import { TopBar } from "./top-bar";
 import "./rooms.css";
 
@@ -36,10 +36,12 @@ export function Experience({
   board,
   monitor,
   overview,
+  cards,
 }: {
-  board: ReactNode;
+  board: ReactNode; // board and monitor: the no-WebGL fallback only
   monitor: ReactNode;
   overview: ReactNode;
+  cards: { teacher: ReactNode[]; engineer: ReactNode[] };
 }) {
   const { side } = useRooms();
   // Server render assumes WebGL so the 3D shell and loader are in the HTML.
@@ -69,12 +71,8 @@ export function Experience({
       <div className="rooms-overview" data-hidden={!onOverview} inert={!onOverview}>
         {overview}
       </div>
-      <SurfacePanel name="BoardSurface" side="teacher" label="Teaching career">
-        {board}
-      </SurfacePanel>
-      <SurfacePanel name="MonitorSurface" side="engineer" label="Engineering career">
-        {monitor}
-      </SurfacePanel>
+      <PaperDialog side="teacher" cards={cards.teacher} />
+      <PaperDialog side="engineer" cards={cards.engineer} />
       <SongCode />
       <LookHint />
       <RoomMusic />

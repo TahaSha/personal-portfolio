@@ -291,37 +291,11 @@
   gap: 8px;
 }
 
-/* Surface panels (positioned per frame in Task 8; bottom sheet on portrait) */
-.screen {
-  position: fixed;
-  z-index: 4;
-  overflow-y: auto;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.45s;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-}
-.screen.on {
-  opacity: 1;
-  pointer-events: auto;
-}
-.screen.sheet {
-  left: 12px !important;
-  right: 12px;
-  bottom: 12px;
-  top: auto !important;
-  width: auto !important;
-  height: 54vh !important;
-  border-radius: 18px;
-  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25);
-}
-
 @media (max-width: 600px) {
   .rooms-top .tog button { padding: 0 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .screen, .rooms-top .tog, .rooms-top .tog button { transition: none; }
+  .rooms-top .tog, .rooms-top .tog button { transition: none; }
 }
 
 /* Experience shell */

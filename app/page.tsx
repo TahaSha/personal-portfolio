@@ -10,6 +10,7 @@ import {
 } from "@/lib/data/resume";
 import { siteUrl } from "@/lib/site";
 import { BoardContent } from "@/components/rooms/board-content";
+import { engineerCards, teacherCards } from "@/components/rooms/cards";
 import { Experience } from "@/components/rooms/experience";
 import { MonitorContent } from "@/components/rooms/monitor-content";
 import { OverviewCard } from "@/components/rooms/overview-card";
@@ -110,7 +111,12 @@ export default function Home() {
           ),
         }}
       />
-      <Experience board={<BoardContent />} monitor={<MonitorContent />} overview={<OverviewCard />} />
+      <Experience
+        board={<BoardContent />}
+        monitor={<MonitorContent />}
+        overview={<OverviewCard />}
+        cards={{ teacher: teacherCards(), engineer: engineerCards() }}
+      />
     </>
   );
 }
