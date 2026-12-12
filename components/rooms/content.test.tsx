@@ -1,7 +1,9 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, expect, test } from "vitest";
 import { certifications, education, engineeringRoles, eras, projects, skillGroups, teachingRoles } from "@/lib/data/resume";
+import { PAPERS } from "@/lib/rooms/papers";
 import { BoardContent } from "./board-content";
+import { engineerCards, teacherCards } from "./cards";
 import { MonitorContent } from "./monitor-content";
 import { OverviewCard } from "./overview-card";
 
@@ -33,4 +35,36 @@ test("every skill group appears on exactly one surface", () => {
   cleanup();
   const monitor = render(<MonitorContent />).container.textContent!;
   for (const g of skillGroups) expect([board.includes(g.label), monitor.includes(g.label)].filter(Boolean)).toHaveLength(1);
+});
+
+test("cards line up with the papers", () => {
+  expect(teacherCards()).toHaveLength(PAPERS.teacher.length);
+  expect(engineerCards()).toHaveLength(PAPERS.engineer.length);
+});
+
+test("each card is headed by its paper's label", () => {
+  for (const [side, cards] of [["teacher", teacherCards()], ["engineer", engineerCards()]] as const)
+    cards.forEach((c, i) => {
+      render(<>{c}</>);
+      expect(screen.getAllByRole("heading")[0]).toHaveTextContent(PAPERS[side][i].label);
+      cleanup();
+    });
+});
+
+test("every role, project and certificate is on some card", () => {
+  const t = render(<>{teacherCards()}</>).container.textContent!;
+  cleanup();
+  const e = render(<>{engineerCards()}</>).container.textContent!;
+  for (const r of teachingRoles) expect(t).toContain(r.highlights[0]);
+  for (const r of engineeringRoles) expect(e).toContain(r.highlights[0]);
+  for (const p of projects) expect(e).toContain(p.name);
+  for (const c of certifications) expect(t).toContain(c);
+  for (const d of education) expect(e).toContain(d.degree);
+});
+
+test("every skill group appears in exactly one room's cards", () => {
+  const t = render(<>{teacherCards()}</>).container.textContent!;
+  cleanup();
+  const e = render(<>{engineerCards()}</>).container.textContent!;
+  for (const g of skillGroups) expect([t.includes(g.label), e.includes(g.label)].filter(Boolean)).toHaveLength(1);
 });
