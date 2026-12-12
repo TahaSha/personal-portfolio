@@ -24,7 +24,8 @@ export function Scene({ onReady }: { onReady?: () => void }) {
     <Canvas
       dpr={[1, 2]}
       gl={{ toneMapping: AgXToneMapping, localClippingEnabled: true }} // clipping: the sunbeam stops at the shared wall
-      camera={{ fov: 38, near: 0.1, far: 100, position: SHOTS.overview.pos }}
+      // near 0.5, not 0.1: 5x the depth precision, or the wall prints flicker on phones (the camera backs off to ~14 m)
+      camera={{ fov: 38, near: 0.5, far: 100, position: SHOTS.overview.pos }}
       onCreated={() => onReady?.()}
     >
       <PerformanceMonitor onDecline={() => setQuality("low")} />

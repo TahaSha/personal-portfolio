@@ -210,6 +210,7 @@ function RoomPapers({ room, font }: { room: Room; font: string }) {
     const k = 1 - Math.exp(-delta * 12);
     papers.forEach((_, i) => {
       const g = groups.current[i], face = faces.current[i];
+      // 6 mm off the surface: the drawn headline sits at 2 mm, and sharing its depth makes the notes flicker.
       // Pins sit at each paper's top centre, so tilts and wiggles swing about the pin.
       if (!g || !face) return;
       const a = anim.current[i];
@@ -218,7 +219,7 @@ function RoomPapers({ room, font }: { room: Room; font: string }) {
       a.lift += ((open ? 0.15 : lifted ? 0.02 : 0) - a.lift) * (reduce ? 1 : k);
       a.fade += ((open ? 0 : 1) - a.fade) * (reduce ? 1 : k * 1.4);
       const slot = slots[i];
-      g.position.copy(fromFrame(frame, slot.x, slot.y + size.h / 2, 0.002 + a.lift));
+      g.position.copy(fromFrame(frame, slot.x, slot.y + size.h / 2, 0.006 + a.lift));
       g.rotation.setFromRotationMatrix(basis);
       g.rotateZ(slot.tilt + (w.i === i ? wiggleAngle(now - w.start) : 0));
       g.scale.setScalar(lifted ? 1.04 : 1);

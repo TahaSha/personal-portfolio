@@ -22,11 +22,14 @@ for (const [dir, px] of TARGETS) {
       execFileSync(bin, ["resize", `${SRC}/${f}`, tmp, "--width", String(px), "--height", String(px), "--pattern", NOT_PRINTS], { stdio: "inherit" });
       // Keep the node tree as authored: the site finds contract nodes (spots, surfaces) by name.
       execFileSync(bin, [
-        "optimize", tmp, `${dir}/${f}`,
-        "--compress", "meshopt", "--texture-compress", "webp", "--texture-size", String(px * 2),
+        "optimize", tmp, tmp,
+        "--compress", "false", "--texture-compress", "webp", "--texture-size", String(px * 2),
         "--simplify", "false", "--join", "false", "--flatten", "false", "--instance", "false",
         "--palette", "false", "--prune", "false",
       ], { stdio: "inherit" });
+      // 16-bit positions, not the default 14: the props meshes span ~9 m, and a 14-bit grid (0.55 mm)
+      // snaps page blocks onto their covers and prints onto their backings, which then z-fight.
+      execFileSync(bin, ["meshopt", tmp, `${dir}/${f}`, "--quantize-position", "16"], { stdio: "inherit" });
       rmSync(tmp);
     }
   }

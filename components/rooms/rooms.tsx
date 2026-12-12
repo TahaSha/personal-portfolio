@@ -96,7 +96,9 @@ export function Rooms({ quality, onRoomClick }: { quality: Quality; onRoomClick?
       if (m.name.startsWith("Baked_")) {
         // Light is baked (Blender AgX look included), so show the texture as-is.
         if (m.emissiveMap) m.emissiveMap.anisotropy = 8; // walls and posters are seen at steep angles
-        mesh.material = new MeshBasicMaterial({ map: m.emissiveMap, toneMapped: false });
+        // Prints sit 0.1 mm proud of their backing: pull them forward in depth so they never z-fight it.
+        const print = mesh.name === "Classroom_Prints";
+        mesh.material = new MeshBasicMaterial({ map: m.emissiveMap, toneMapped: false, polygonOffset: print, polygonOffsetFactor: -1, polygonOffsetUnits: -4 });
       } else if (SCREENS.has(mesh.name)) {
         mesh.material = new MeshBasicMaterial({ map: m.map, toneMapped: false });
       } else if (mesh.name in VIEWS) {
