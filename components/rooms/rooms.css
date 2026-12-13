@@ -1,0 +1,679 @@
+/* Two Rooms surfaces, ported from the taster. Fonts come from app/layout.tsx. */
+.rooms,
+.rooms-fallback {
+  --rooms-ink: #1d2433;
+  --rooms-teach: #c4492f;
+  --rooms-teach-blue: #2251a8;
+  --rooms-eng: #2f5bd3;
+  --rooms-glass: rgba(255, 255, 255, 0.84);
+  --rooms-shadow: 0 10px 40px rgba(10, 14, 30, 0.14);
+}
+
+/* Overview card */
+.intro {
+  max-width: 420px;
+  padding: 20px 22px;
+  border-radius: 20px;
+  background: var(--rooms-glass, rgba(255, 255, 255, 0.84));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--rooms-shadow);
+  color: var(--rooms-ink, #1d2433);
+}
+.intro h1 {
+  font: 600 clamp(32px, 5vw, 46px) / 1.05 var(--font-display), Georgia, serif;
+  margin: 0 0 8px;
+  text-wrap: balance;
+}
+.intro p {
+  margin: 0 0 8px;
+}
+.intro .line {
+  font-weight: 600;
+}
+.intro .eras {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+.intro .eras li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.intro .era-when {
+  color: #5b6272;
+  white-space: nowrap;
+}
+.intro .note {
+  font-size: 13px;
+  color: #5b6272;
+  margin: 10px 0 0;
+}
+
+/* Whiteboard */
+.board {
+  background: #fbfbf7;
+  color: #1f2a44;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  padding: 3.5% 5% 6%;
+  border-radius: 3px;
+}
+.board h2,
+.board h3 {
+  font-family: var(--font-hand), cursive;
+}
+.board h2 {
+  font-size: 2.5em;
+  line-height: 1;
+  margin: 0 0 0.3em;
+  color: var(--rooms-teach, #c4492f);
+}
+.board h3 {
+  font-size: 1.55em;
+  line-height: 1.05;
+  margin: 0;
+  color: var(--rooms-teach-blue, #2251a8);
+}
+.board article {
+  padding: 0.55em 0;
+  border-top: 2px dashed rgba(31, 42, 68, 0.16);
+}
+.board p {
+  margin: 0.2em 0;
+}
+.board .when {
+  opacity: 0.75;
+}
+.board ul {
+  margin: 0.15em 0 0;
+  padding-left: 1.1em;
+}
+.board-stats {
+  list-style: none;
+  padding: 0 !important;
+  font-family: var(--font-hand), cursive;
+  font-size: 1.3em;
+}
+.board-stats strong {
+  color: var(--rooms-teach, #c4492f);
+}
+.board-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.8em;
+  margin: 0.8em 0;
+}
+.board-photos figure {
+  margin: 0;
+  padding: 0.35em 0.35em 0.9em;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+.board-photos figure:nth-child(odd) {
+  rotate: -2deg;
+}
+.board-photos figure:nth-child(even) {
+  rotate: 1.5deg;
+}
+.board-photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.board-end,
+.term-end {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em 1.2em;
+  padding-top: 0.8em;
+}
+.board-end a {
+  color: var(--rooms-teach-blue, #2251a8);
+  font-weight: 600;
+}
+
+/* Monitor terminal */
+.code {
+  background: #0d1117;
+  color: #c9d1d9;
+  font: 1em/1.6 var(--font-term), ui-monospace, monospace;
+  border-radius: 6px;
+}
+.code .bar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  gap: 0.45em;
+  align-items: center;
+  padding: 0.55em 0.9em;
+  background: #161b22;
+  border-bottom: 1px solid #30363d;
+  color: #8b949e;
+  font-size: 0.85em;
+}
+.code .bar i {
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 50%;
+  display: block;
+}
+.code .bar span {
+  margin-left: 0.6em;
+}
+.code .body {
+  padding: 1em 1.2em 1.6em;
+}
+.code p {
+  margin: 0;
+}
+.code ul {
+  margin: 0.2em 0;
+  padding-left: 1.2em;
+  list-style: "- ";
+}
+.code .job {
+  margin: 0.3em 0 1em;
+  padding-left: 1.4em;
+}
+.code .job > p:first-child {
+  margin-left: -1.4em;
+}
+.code a {
+  color: #79c0ff;
+}
+.code .p { color: #ff7b72; }
+.code .k { color: #79c0ff; }
+.code .s { color: #a5d6ff; }
+.code .c { color: #8b949e; }
+.code .w { color: #fff; font-weight: 600; }
+.code .n { color: #d2a8ff; }
+.code .cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  background: #c9d1d9;
+  vertical-align: -0.2em;
+  animation: rooms-blink 1s steps(1) infinite;
+}
+@keyframes rooms-blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code .cursor { animation: none; }
+}
+
+/* Top bar */
+.rooms-top {
+  position: fixed;
+  inset: 14px 14px auto;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.rooms-top > * {
+  pointer-events: auto;
+}
+.rooms-top .home {
+  position: absolute;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 8px 28px rgba(10, 14, 30, 0.16);
+  font: 600 18px var(--font-sans), sans-serif;
+  color: #1d2433;
+  cursor: pointer;
+}
+.rooms-top .tog {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 28px rgba(10, 14, 30, 0.16);
+  transition: background 0.5s;
+}
+.rooms-top .tog button {
+  position: relative;
+  border: 0;
+  background: none;
+  padding: 0 22px;
+  min-height: 44px;
+  border-radius: 999px;
+  font: 600 15px var(--font-sans), sans-serif;
+  color: #1d2433;
+  cursor: pointer;
+  transition: color 0.35s;
+}
+.rooms-top .tog button[aria-pressed="true"] {
+  color: #fff;
+}
+.rooms-top .tog-label {
+  position: relative;
+}
+.rooms-top .thumb {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #c4492f;
+}
+.rooms-top .thumb[data-side="engineer"] {
+  background: #2f5bd3;
+}
+.rooms-top[data-side="engineer"] .tog {
+  background: rgba(22, 27, 46, 0.78);
+}
+.rooms-top[data-side="engineer"] .tog button {
+  color: #dbe3f5;
+}
+.rooms-top .tog button:focus-visible,
+.rooms-top .home:focus-visible {
+  outline: 3px solid #ffb347;
+  outline-offset: 2px;
+}
+.rooms-actions {
+  position: absolute;
+  right: 0;
+  display: flex;
+  gap: 8px;
+}
+
+@media (max-width: 600px) {
+  .rooms-top .tog button { padding: 0 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rooms-top .tog, .rooms-top .tog button { transition: none; }
+}
+
+/* Experience shell */
+.rooms {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #e9e4dc;
+  color: var(--rooms-ink);
+}
+.rooms-canvas {
+  position: absolute;
+  inset: 0;
+}
+/* Horizontal drags look around the room; vertical ones still scroll the page. */
+.rooms-canvas canvas {
+  touch-action: pan-y;
+}
+.rooms-overview {
+  position: absolute;
+  left: max(16px, 3vw);
+  bottom: max(16px, 3vw);
+  z-index: 5;
+  transition: opacity 0.45s, transform 0.45s;
+}
+.rooms-overview[data-hidden="true"] {
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+}
+@media (max-width: 600px) {
+  .rooms-overview { right: 16px; }
+  .rooms-overview .intro { max-width: none; padding: 16px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rooms-overview { transition: none; }
+}
+
+/* Loader: SSR'd, so the name and CV links show before any JS or 3D */
+.rooms-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  background: #e9e4dc;
+  transition: opacity 0.6s;
+}
+.rooms-loader[data-done="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+.loader-name {
+  margin: 0;
+  font: 600 clamp(32px, 5vw, 46px) / 1.05 var(--font-display), Georgia, serif;
+}
+.loader-bar {
+  width: min(240px, 60vw);
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(29, 36, 51, 0.12);
+  overflow: hidden;
+}
+.loader-bar span {
+  display: block;
+  height: 100%;
+  background: #c4492f;
+  transition: width 0.3s;
+}
+.loader-cvs {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  font-size: 14px;
+}
+.loader-cvs a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+/* No-WebGL fallback: a plain scrolling page */
+.rooms-fallback {
+  min-height: 100vh;
+  background: #e9e4dc;
+  color: var(--rooms-ink, #1d2433);
+  padding: 72px max(16px, 4vw) 48px;
+  display: grid;
+  gap: 24px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+.fallback-top {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 6;
+}
+.fallback-stills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.still {
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+}
+.still-classroom { background: linear-gradient(160deg, #f6dcbc, #d8b58c); }
+.still-office { background: linear-gradient(160deg, #23305e, #0f1426); }
+.rooms-fallback .intro { max-width: none; }
+.fallback-surface { font-size: 15px; }
+@media (prefers-reduced-motion: reduce) {
+  .rooms-loader, .loader-bar span { transition: none; }
+}
+
+/* Spotify code in the bottom-right corner of each room; the song shows on hover/focus */
+.song-code {
+  position: absolute;
+  right: max(16px, 3vw);
+  bottom: max(16px, 3vw);
+  z-index: 5;
+  display: block;
+  animation: song-in 0.45s ease-out;
+}
+.song-mark {
+  display: block;
+  width: 200px;
+  aspect-ratio: 4 / 1;
+  background: #1d2433;
+  opacity: 0.6;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  transition: opacity 0.2s;
+}
+.song-code[data-side="engineer"] .song-mark { background: #fff; }
+.song-code:hover .song-mark,
+.song-code:focus-visible .song-mark { opacity: 0.95; }
+.song-code:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 6px; }
+.song-tip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(15, 20, 38, 0.85);
+  color: #fff;
+  font-size: 13px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.song-code:hover .song-tip,
+.song-code:focus-visible .song-tip { opacity: 1; transform: none; }
+@keyframes song-in { from { opacity: 0; } }
+@media (max-aspect-ratio: 9/10) {
+  .song-mark { width: 150px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .song-code { animation: none; }
+  .song-mark, .song-tip { transition: none; }
+}
+
+/* Sound toggle (top right, next to the CV button) and the out-of-sight Spotify player */
+.rooms-top .sound {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 28px rgba(10, 14, 30, 0.16);
+  color: #1d2433;
+  cursor: pointer;
+}
+.rooms-top .sound:focus-visible { outline: 3px solid #ffb347; outline-offset: 2px; }
+.room-music {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Look-around hint, bottom centre of each room until the first drag */
+.look-hint {
+  position: absolute;
+  left: 50%;
+  bottom: max(16px, 3vw);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 28px rgba(10, 14, 30, 0.16);
+  color: #1d2433;
+  font: 600 14px var(--font-sans), sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: song-in 0.45s ease-out;
+}
+.look-hint[data-side="engineer"] {
+  background: rgba(22, 27, 46, 0.78);
+  color: #dbe3f5;
+}
+.look-hint svg { animation: look-sway 1.8s ease-in-out infinite; }
+@keyframes look-sway {
+  0%, 100% { transform: translateX(-4px) rotate(-8deg); }
+  50% { transform: translateX(4px) rotate(8deg); }
+}
+@media (max-aspect-ratio: 9/10) {
+  .look-hint { bottom: 84px; } /* above the Spotify code */
+}
+@media (prefers-reduced-motion: reduce) {
+  .look-hint, .look-hint svg { animation: none; }
+}
+
+/* Pinned papers: keyboard list (visually hidden; the focused paper lifts in the scene and names itself here) */
+.paper-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.paper-list button {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.paper-list button:focus-visible {
+  z-index: 5;
+  left: 50%;
+  bottom: 22px;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  translate: -50% 0;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(15, 20, 30, 0.82);
+  color: #fff;
+  font: 500 14px var(--font-sans), system-ui, sans-serif;
+  outline: 3px solid #ffb347;
+  outline-offset: 2px;
+}
+
+/* Career card dialog */
+.card {
+  margin: auto; /* the global reset zeroes margins, which un-centres modal dialogs */
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+  max-width: min(92vw, 560px);
+  width: 100%;
+  font-size: 15px;
+}
+.card[open] {
+  animation: card-in 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.card::backdrop {
+  background: rgba(10, 12, 18, 0.5);
+}
+@keyframes card-in {
+  from { opacity: 0; scale: 0.7; translate: 0 30px; }
+}
+.card > div {
+  display: flex;
+  flex-direction: column;
+  max-height: min(82dvh, 720px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+.card-body {
+  overflow-x: hidden; /* tilted polaroids would otherwise add a sideways scrollbar */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.card-paper > .board {
+  position: relative;
+  background: #fffdf5;
+  rotate: -1.5deg;
+  padding: 1.6em 1.8em 0.8em;
+}
+.card-paper > .board::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff8a80, #c62828 60%);
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.3);
+}
+.card-paper article {
+  border-top: 0;
+  padding-top: 0;
+}
+.card-term .card-body {
+  padding-bottom: 0.6em;
+}
+.card-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.6em 0;
+  font-size: 13px;
+}
+.card-term .card-nav {
+  padding: 0.5em 1em;
+  border-top: 1px solid #30363d;
+}
+.card-nav span {
+  margin-right: auto;
+  order: -1;
+  opacity: 0.7;
+}
+.card-nav button {
+  min-width: 40px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid currentColor;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  opacity: 0.8;
+}
+.card-nav button:hover { opacity: 1; }
+.card-nav button:focus-visible {
+  outline: 3px solid #ffb347;
+  outline-offset: 2px;
+}
+
+/* Phones: the card is a bottom sheet */
+@media (orientation: portrait) {
+  .card {
+    max-width: none;
+    width: 100%;
+    margin: auto 0 0;
+  }
+  .card > div {
+    max-height: 80dvh;
+    border-radius: 18px 18px 0 0;
+  }
+  .card-paper > .board {
+    rotate: none;
+    padding: 1.4em 1.2em 0.6em;
+  }
+  .card[open] {
+    animation-name: sheet-in;
+  }
+  @keyframes sheet-in {
+    from { translate: 0 100%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card[open] { animation: none; }
+}

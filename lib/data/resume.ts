@@ -39,6 +39,12 @@ export const profile = {
   ],
 };
 
+// One song per room, shown as a Spotify code in the corner.
+export const songs = {
+  teacher: { title: "Mathematics", artist: "Mos Def", spotifyId: "3gRlmtdCyNoKiyozn2pqc9", startAt: "1:55" },
+  engineer: { title: "Can't Tell Me Nothing", artist: "Kanye West", spotifyId: "0mEdbdeRFQwBhN4xfyIeUM" },
+} as const;
+
 export const stats = [
   { value: "6+", label: "years shipping production AI" },
   { value: "7+", label: "years teaching Cambridge curriculum" },
