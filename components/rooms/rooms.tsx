@@ -3,7 +3,7 @@
 import { useGLTF, useVideoTexture } from "@react-three/drei";
 import type { ThreeEvent } from "@react-three/fiber";
 import { useReducedMotion } from "motion/react";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import {
   AdditiveBlending,
   DoubleSide,
@@ -83,10 +83,20 @@ export function Rooms({ quality, onRoomClick }: { quality: Quality; onRoomClick?
   const dir = quality === "low" ? "/models/mobile" : "/models";
   const { scene } = useGLTF(`${dir}/rooms.glb`, false, true);
   const reduce = useReducedMotion() ?? false; // reduced motion: a still frame of each clip
-  // loadeddata, not loadedmetadata: a first frame exists before the window is shown, so it never flashes black.
-  const clip = { unsuspend: "loadeddata", start: !reduce } as const;
+  // iOS fetches no frames until a video plays, so autoplay starts it at once, and the scene waits only for
+  // metadata: if iOS blocks autoplay (Low Power Mode) the windows stay dark but the rooms still show.
+  const clip = { unsuspend: "loadedmetadata", autoplay: true, start: !reduce } as const;
   const classClip = useVideoTexture(`${dir}/${VIEWS.Classroom_WindowView.clip}.mp4`, clip);
   const officeClip = useVideoTexture(`${dir}/${VIEWS.Office_WindowView.clip}.mp4`, clip);
+
+  useEffect(() => {
+    if (!reduce) return;
+    // Autoplay already started them: stop on the first frame so the window holds a still.
+    for (const v of [classClip.image, officeClip.image] as HTMLVideoElement[]) {
+      if (v.readyState >= 2) v.pause();
+      else v.addEventListener("loadeddata", () => v.pause(), { once: true });
+    }
+  }, [reduce, classClip, officeClip]);
 
   useMemo(() => {
     scene.traverse((o) => {
